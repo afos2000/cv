@@ -10,14 +10,16 @@
   --amber: #fbbf24;
   --cyan: #22d3ee;
   --red: #f87171;
-  --purple: #c084fc;
+  --purple: #a78bfa;
+  --pink: #f472b6;
   --blue: #60a5fa;
-  --bg-primary: #0a0e17;
+  --bg-primary: #0a0e1a;
   --bg-secondary: #0f1623;
-  --bg-card: #131b2b;
+  --bg-card: #111827;
   --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --border: #1e293b;
+  --text-secondary: #8892b0;
+  --border: #1e2d3d;
+  --border-hover: #2e3d5a;
   --font-mono: 'JetBrains Mono', monospace;
   --font-size: 15px;
   --line-height: 1.7;
@@ -38,53 +40,23 @@ body {
   overflow-x: hidden;
 }
 
-/* Matrix Rain Canvas */
-#matrix-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  opacity: 0.15;
-  pointer-events: none;
-}
-
-/* CRT Scanlines */
-#scanlines {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(0, 0, 0, 0.08) 4px
-  );
-}
-
-#scanlines::after {
+/* Dot grid background */
+body::before {
   content: '';
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.3) 100%);
+  z-index: 0;
   pointer-events: none;
+  background-image: radial-gradient(circle, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  #matrix-canvas { display: none; }
   .cursor { animation: none; }
   .blink { animation: none; }
-  #scanlines { display: none; }
   .ascii-banner { display: none; }
 }
 
@@ -107,7 +79,7 @@ header, main, footer {
 /* Navigation */
 header {
   border-bottom: 1px solid var(--border);
-  background: rgba(10, 14, 23, 0.95);
+  background: rgba(10, 14, 26, 0.95);
   backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
@@ -164,13 +136,13 @@ nav {
 }
 
 /* Terminal colors */
-.user { color: #00ff00; }
+.user { color: var(--green); }
 .at { color: var(--amber); }
 .host { color: var(--cyan); }
 .colon { color: var(--text-secondary); }
 .path { color: var(--blue); }
-.hash { color: #00ff00; }
-.cursor { color: #00ff00; }
+.hash { color: var(--green); }
+.cursor { color: var(--green); }
 
 /* Hero */
 #hero {
@@ -188,8 +160,8 @@ nav {
 }
 
 .hero-user {
-  color: #00ff00;
-  text-shadow: 0 0 12px rgba(0, 255, 0, 0.6), 0 0 24px rgba(0, 255, 0, 0.3);
+  color: var(--green);
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.5), 0 0 24px rgba(74, 222, 128, 0.2);
 }
 
 .hero-at {
@@ -209,12 +181,12 @@ nav {
 }
 
 .ascii-banner {
-  color: #00ff00;
+  color: var(--green);
   font-size: 16px;
   line-height: 1.2;
   text-align: center;
   margin-bottom: 24px;
-  text-shadow: 0 0 12px rgba(0, 255, 0, 0.6), 0 0 24px rgba(0, 255, 0, 0.3);
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.5), 0 0 24px rgba(74, 222, 128, 0.2);
 }
 
 .tagline {
@@ -246,7 +218,7 @@ nav {
 }
 
 .cmd {
-  color: var(--purple);
+  color: var(--pink);
 }
 
 .section-body {
@@ -274,13 +246,14 @@ nav {
 .skill-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 16px;
-  transition: border-color 0.2s;
+  border-radius: 8px;
+  padding: 18px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .skill-card:hover {
-  border-color: rgba(74, 222, 128, 0.3);
+  border-color: var(--border-hover);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.04);
 }
 
 .skill-category {
@@ -311,9 +284,14 @@ nav {
 .exp-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 20px;
   margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+
+.exp-card:hover {
+  border-color: var(--border-hover);
 }
 
 .exp-header {
@@ -369,7 +347,7 @@ nav {
 .project-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 20px;
   text-decoration: none;
   color: inherit;
@@ -380,7 +358,8 @@ nav {
 
 .project-card:hover, .project-card:focus {
   border-color: var(--cyan);
-  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.06);
+  transform: translateY(-2px);
   outline: none;
 }
 
@@ -391,7 +370,8 @@ nav {
 }
 
 .project-name::before {
-  content: '📦 ';
+  content: '> ';
+  color: var(--green);
 }
 
 .project-desc {
@@ -411,25 +391,9 @@ nav {
 .project-tech-tag {
   color: var(--purple);
   font-size: 11px;
-  border: 1px solid rgba(192, 132, 252, 0.2);
+  border: 1px solid rgba(167, 139, 250, 0.2);
   padding: 2px 8px;
   border-radius: 3px;
-}
-
-@media (max-width: 640px) {
-  .comp {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .comp-ns {
-    min-width: auto;
-    width: 100%;
-    font-size: 10px;
-    order: -1;
-  }
-  .comp-name {
-    min-width: auto;
-  }
 }
 
 /* Kubeastronaut */
@@ -441,6 +405,11 @@ nav {
   border-radius: 8px;
   padding: 28px;
   align-items: flex-start;
+  transition: border-color 0.2s;
+}
+
+.kube-card:hover {
+  border-color: var(--border-hover);
 }
 
 .kube-badge-wrap {
@@ -473,8 +442,8 @@ nav {
 .kube-title {
   font-size: 22px;
   font-weight: 700;
-  color: #00ff00;
-  text-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+  color: var(--green);
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
 }
 
 .kube-desc {
@@ -492,12 +461,12 @@ nav {
 }
 
 .kube-cert {
-  background: rgba(0, 255, 0, 0.08);
-  color: #00ff00;
+  background: rgba(74, 222, 128, 0.08);
+  color: var(--green);
   padding: 4px 14px;
   border-radius: 4px;
   font-size: 12px;
-  border: 1px solid rgba(0, 255, 0, 0.2);
+  border: 1px solid rgba(74, 222, 128, 0.2);
 }
 
 .kube-cta {
@@ -535,9 +504,14 @@ nav {
 .pub-item {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 16px 20px;
   margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.pub-item:hover {
+  border-color: var(--border-hover);
 }
 
 .pub-title {
@@ -595,7 +569,7 @@ nav {
   text-decoration: none;
   padding: 10px 20px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--bg-card);
   transition: all 0.2s;
   font-size: 14px;
@@ -647,7 +621,7 @@ nav {
 .nodes-table td {
   color: var(--text-secondary);
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+  border-bottom: 1px solid rgba(30, 45, 61, 0.5);
   font-size: 13px;
 }
 
@@ -659,6 +633,7 @@ nav {
 .hl-amber { color: var(--amber); }
 .hl-green { color: var(--green); }
 .hl-purple { color: var(--purple); }
+.hl-pink { color: var(--pink); }
 
 .helm-table-wrapper {
   overflow-x: auto;
@@ -671,7 +646,7 @@ nav {
 }
 
 .helm-table th {
-  color: var(--purple);
+  color: var(--pink);
   font-weight: 500;
   text-align: left;
   padding: 10px 20px 10px 16px;
@@ -683,7 +658,7 @@ nav {
 
 .helm-table td {
   padding: 10px 28px 10px 16px;
-  border-bottom: 1px solid rgba(30, 41, 59, 0.4);
+  border-bottom: 1px solid rgba(30, 45, 61, 0.4);
   font-size: 13px;
   vertical-align: middle;
 }
@@ -726,9 +701,9 @@ nav {
 }
 
 .status.deployed {
-  color: #00ff00;
-  background: rgba(0, 255, 0, 0.08);
-  border: 1px solid rgba(0, 255, 0, 0.2);
+  color: var(--green);
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.2);
 }
 
 .status.wip {
@@ -765,8 +740,8 @@ nav {
 }
 
 .comp.comp-ok {
-  border-left-color: #00ff00;
-  background: rgba(0, 255, 0, 0.03);
+  border-left-color: var(--green);
+  background: rgba(74, 222, 128, 0.03);
 }
 
 .comp.comp-wip {
@@ -811,7 +786,7 @@ nav {
 }
 
 .status-green {
-  color: #00ff00;
+  color: var(--green);
 }
 
 .status-amber {
@@ -828,7 +803,12 @@ nav {
   padding: 16px;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.net-section:hover {
+  border-color: var(--border-hover);
 }
 
 .net-title {
@@ -850,9 +830,14 @@ nav {
   padding: 14px;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 13px;
   color: var(--text-secondary);
+  transition: border-color 0.2s;
+}
+
+.step:hover {
+  border-color: var(--border-hover);
 }
 
 .step-num {

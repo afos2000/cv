@@ -5,54 +5,6 @@
 
   let config = null;
 
-  // ── Matrix Rain ──
-  function initMatrix() {
-    const canvas = document.getElementById('matrix-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let width, height, columns, drops;
-
-    function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
-      columns = Math.floor(width / 16);
-      drops = Array(columns).fill(0).map(() => Math.random() * -100);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-
-    const chars = '01{}[]<>/\\|;:=+-*';
-    const fontSize = 14;
-
-    function draw() {
-      ctx.fillStyle = 'rgba(10, 14, 23, 0.05)';
-      ctx.fillRect(0, 0, width, height);
-      ctx.font = fontSize + 'px monospace';
-
-      for (let i = 0; i < drops.length; i++) {
-        const char = chars[Math.floor(Math.random() * chars.length)];
-        const x = i * 16;
-        const y = drops[i] * fontSize;
-
-        ctx.fillStyle = drops[i] * fontSize > height * 0.75
-          ? 'rgba(0, 255, 0, 0.5)'
-          : 'rgba(0, 255, 0, 0.2)';
-        ctx.fillText(char, x, y);
-
-        if (y > height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i] += 0.5 + Math.random() * 0.5;
-      }
-      requestAnimationFrame(draw);
-    }
-
-    draw();
-  }
-
   // ── Typewriter effect ──
   function typewriter(el, text, speed, callback) {
     let i = 0;
@@ -239,7 +191,6 @@
 
   // ── Init ──
   document.addEventListener('DOMContentLoaded', function () {
-    initMatrix();
     initNav();
     initKeys();
     loadConfig();

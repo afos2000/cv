@@ -15,9 +15,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14' font-family='monospace' fill='%234ade80'>&#36;</text></svg>">
 </head>
 <body>
-  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
-  <div id="scanlines" aria-hidden="true"></div>
-
   <header role="banner">
     <nav role="navigation" aria-label="Terminal navigation">
       <div class="prompt">
@@ -64,9 +61,9 @@
                          │  └───────┬───────────┘   │
                          └──────────┼───────────────┘
                                     │ Cloudflare Tunnel
-                         ══════════╪══════════
-                         INTERNET  │  (zero-trust)
-                         ══════════╪══════════
+                         ═══════════╪══════════
+                         INTERNET   │  (zero-trust)
+                         ═══════════╪══════════
                                     │
                      ┌──────────────┼──────────────┐
                      │              │              │
@@ -88,14 +85,14 @@
                      │  │  └─────────────────┘  │  │
                      │  │  ┌─────────────────┐  │  │
                      │  │  │  worker-2       │  │  │
-                     │  │  │  (workloads)    │  │  │
+                     │  │  │  (w/ GPU)       │  │  │
                      │  │  └─────────────────┘  │  │
                      │  └───────────────────────┘  │
                      │   4-node k3s cluster        │
                      │   (bare-metal, LAN)         │
                      └─────────────────────────────┘
         </pre>
-        <p class="about-text">A 4-node k3s cluster running on bare-metal hardware at home. All nodes are connected via a flat Layer 2 network. The control plane runs on the master node; all three workers handle workloads. External access is exclusively via Cloudflare Tunnel — zero open ports on the home router.</p>
+        <p class="about-text">A 4-node k3s cluster running on bare-metal hardware at home. All nodes connected via flat Layer 2 network. The control plane runs on the master node; all three workers handle workloads. External access exclusively via Cloudflare Tunnel — zero open ports on the home router. OIDC authentication through Keycloak, secrets managed via Vault.</p>
       </div>
     </section>
 
@@ -122,29 +119,29 @@
                 <td class="hl-cyan">k3s-master</td>
                 <td>control-plane</td>
                 <td>192.168.0.20</td>
-                <td>v1.31.x</td>
-                <td>4C / 8GB / 120GB</td>
+                <td>v1.31.6</td>
+                <td>4C / 8GB / 120GB SSD</td>
               </tr>
               <tr>
                 <td class="hl-cyan">k3s-worker1</td>
                 <td>worker</td>
                 <td>192.168.0.21</td>
-                <td>v1.31.x</td>
-                <td>4C / 8GB / 240GB</td>
+                <td>v1.31.6</td>
+                <td>4C / 8GB / 240GB SSD</td>
               </tr>
               <tr>
                 <td class="hl-cyan">k3s-worker2</td>
                 <td>worker</td>
                 <td>192.168.0.22</td>
-                <td>v1.31.x</td>
-                <td>4C / 8GB / 240GB</td>
+                <td>v1.31.6</td>
+                <td>4C / 8GB / 240GB SSD</td>
               </tr>
               <tr>
                 <td class="hl-cyan">thinkpad-p52</td>
-                <td>worker</td>
+                <td>worker <span class="hl-amber">(w/ GPU)</span></td>
                 <td>192.168.0.52</td>
                 <td>v1.34.5</td>
-                <td>8C / 32GB / 500GB</td>
+                <td>8C / 32GB / 500GB NVMe</td>
               </tr>
             </tbody>
           </table>
@@ -170,22 +167,23 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td class="ns">kube-system</td><td class="hl-cyan">k3s</td><td><span class="status deployed">deployed</span></td><td class="desc">Lightweight K8s distribution — embedded etcd, traefik, CoreDNS</td></tr>
+              <tr><td class="ns">kube-system</td><td class="hl-cyan">k3s</td><td><span class="status deployed">deployed</span></td><td class="desc">Lightweight K8s — embedded etcd, traefik, CoreDNS</td></tr>
               <tr><td class="ns">argocd</td><td class="hl-cyan">argocd</td><td><span class="status deployed">deployed</span></td><td class="desc">GitOps engine. Desired state in <a href="https://github.com/afos2000/stack" target="_blank">github.com/afos2000/stack</a></td></tr>
-              <tr><td class="ns">longhorn-system</td><td class="hl-cyan">longhorn</td><td><span class="status deployed">deployed</span></td><td class="desc">Distributed block storage — replicated volumes across workers</td></tr>
+              <tr><td class="ns">argocd</td><td class="hl-cyan">argocd-rbac</td><td><span class="status deployed">deployed</span></td><td class="desc">Per-user RBAC from <a href="https://github.com/afos2000/argocd-homelab-access" target="_blank">public repo</a> — PR-based access</td></tr>
+              <tr><td class="ns">longhorn-system</td><td class="hl-cyan">longhorn</td><td><span class="status deployed">deployed</span></td><td class="desc">Distributed block storage — replicated across workers</td></tr>
               <tr><td class="ns">cert-manager</td><td class="hl-cyan">cert-manager</td><td><span class="status deployed">deployed</span></td><td class="desc">Internal CA for cluster TLS — auto-issuance &amp; renewal</td></tr>
-              <tr><td class="ns">metallb</td><td class="hl-cyan">metallb</td><td><span class="status deployed">deployed</span></td><td class="desc">Bare-metal LoadBalancer — IP pool for on-prem services</td></tr>
               <tr><td class="ns">kube-system</td><td class="hl-cyan">kube-router</td><td><span class="status deployed">deployed</span></td><td class="desc">CNI + NetworkPolicy — iptables/nftables enforcement</td></tr>
+              <tr><td class="ns">vault</td><td class="hl-cyan">vault</td><td><span class="status deployed">deployed</span></td><td class="desc">Secrets management — PKI, key-value, dynamic secrets</td></tr>
+              <tr><td class="ns">keycloak</td><td class="hl-cyan">keycloak</td><td><span class="status deployed">deployed</span></td><td class="desc">OIDC provider — SSO for ArgoCD, self-registration enabled</td></tr>
+              <tr><td class="ns">postgres-operator</td><td class="hl-cyan">postgres-operator</td><td><span class="status deployed">deployed</span></td><td class="desc">PostgreSQL clusters — Zalando operator, manages Keycloak DB</td></tr>
+              <tr><td class="ns">cloudflare-tunnel</td><td class="hl-cyan">cloudflared</td><td><span class="status deployed">deployed</span></td><td class="desc">Outbound-only tunnel to Cloudflare edge — zero open ports</td></tr>
               <tr><td class="ns">reflector</td><td class="hl-cyan">reflector</td><td><span class="status deployed">deployed</span></td><td class="desc">Auto-copy Secrets &amp; ConfigMaps across namespaces</td></tr>
               <tr><td class="ns">reloader</td><td class="hl-cyan">reloader</td><td><span class="status deployed">deployed</span></td><td class="desc">Rolling restart on ConfigMap/Secret changes</td></tr>
-              <tr><td class="ns">cloudflare-tunnel</td><td class="hl-cyan">cloudflared</td><td><span class="status wip">pending</span></td><td class="desc">Outbound-only tunnel to Cloudflare edge — zero open ports</td></tr>
-              <tr><td class="ns">linkerd</td><td class="hl-cyan">linkerd</td><td><span class="status wip">pending</span></td><td class="desc">Service mesh — mTLS, observability, planned</td></tr>
             </tbody>
           </table>
         </div>
         <div class="helm-legend">
           <span><span class="status deployed">deployed</span> = installed &amp; running</span>
-          <span><span class="status wip">pending</span> = planned / in progress</span>
         </div>
       </div>
     </section>
@@ -207,8 +205,8 @@
             <p class="about-text">Cloudflare Tunnel creates an encrypted outbound connection from the cluster to Cloudflare's edge. DNS records with proxy enabled (orange cloud) route traffic through Cloudflare's network, eliminating the need for any open firewall ports. Cloudflare Access adds SSO authentication in front of sensitive services like ArgoCD.</p>
           </div>
           <div class="net-section">
-            <p class="net-title hl-green"># TLS termination</p>
-            <p class="about-text">Cloudflare edge terminates external TLS with auto-managed certificates. Internal traffic uses cert-manager with an internal CA for cluster-internal TLS. Forward mTLS (planned via Linkerd) will encrypt traffic between pods.</p>
+            <p class="net-title hl-green"># TLS &amp; Auth</p>
+            <p class="about-text">Cloudflare edge terminates external TLS with auto-managed certificates. Internal traffic uses cert-manager with an internal CA + Vault PKI for cluster-internal TLS. OIDC authentication via Keycloak provides SSO across ArgoCD and other web UIs.</p>
           </div>
         </div>
       </div>
@@ -245,7 +243,7 @@
                      │                     │                  │
                      ▼                     ▼                  ▼
                ┌──────────┐         ┌──────────┐       ┌──────────┐
-               │   argo   │         │  metallb │       │  k8s-    │
+               │ keycloak │         │  vault   │       │  k8s-    │
                │          │         │          │       │ objects  │
                └──────────┘         └──────────┘       └──────────┘
         </pre>
@@ -260,7 +258,7 @@
           </div>
           <div class="step">
             <span class="step-num hl-purple">03</span>
-            <div><span class="hl-cyan">Apps of Apps</span> — A root ApplicationSet defines the entire cluster. Each component (Longhorn, cert-manager, etc.) is an ArgoCD Application managed by the parent.</div>
+            <div><span class="hl-cyan">Apps of Apps</span> — A root ApplicationSet defines the entire cluster. Each component (Longhorn, cert-manager, Keycloak, Vault, etc.) is an ArgoCD Application managed by the parent.</div>
           </div>
           <div class="step">
             <span class="step-num hl-purple">04</span>
@@ -284,44 +282,9 @@
     (function () {
       'use strict';
 
-      // Matrix Rain
-      function initMatrix() {
-        const canvas = document.getElementById('matrix-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width, height, columns, drops;
-        function resize() {
-          width = window.innerWidth;
-          height = window.innerHeight;
-          canvas.width = width;
-          canvas.height = height;
-          columns = Math.floor(width / 16);
-          drops = Array(columns).fill(0).map(() => Math.random() * -100);
-        }
-        resize();
-        window.addEventListener('resize', resize);
-        const chars = '01{}[]<>/\\|;:=+-*';
-        function draw() {
-          ctx.fillStyle = 'rgba(10, 14, 23, 0.05)';
-          ctx.fillRect(0, 0, width, height);
-          ctx.font = '14px monospace';
-          for (let i = 0; i < drops.length; i++) {
-            const char = chars[Math.floor(Math.random() * chars.length)];
-            const x = i * 16;
-            const y = drops[i] * 14;
-            ctx.fillStyle = y > height * 0.75 ? 'rgba(0, 255, 0, 0.5)' : 'rgba(0, 255, 0, 0.2)';
-            ctx.fillText(char, x, y);
-            if (y > height && Math.random() > 0.975) drops[i] = 0;
-            drops[i] += 0.5 + Math.random() * 0.5;
-          }
-          requestAnimationFrame(draw);
-        }
-        draw();
-      }
-
       // Typewriter
       function typewriter(el, text, speed) {
-        let i = 0;
+        var i = 0;
         el.textContent = '';
         function type() {
           if (i < text.length) {
@@ -354,9 +317,8 @@
       });
 
       document.addEventListener('DOMContentLoaded', function () {
-        initMatrix();
         var typed = document.getElementById('typed-text');
-        if (typed) typewriter(typed, '4-node k3s homelab — GitOps, storage, and Cloudflare Tunnel', 35);
+        if (typed) typewriter(typed, '4-node k3s homelab — GitOps, storage, and OIDC auth', 35);
       });
     })();
   </script>

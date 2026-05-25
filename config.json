@@ -16,21 +16,22 @@
     "linkedin": "https://www.linkedin.com/in/andres-ortega-97435535/"
   },
   "about": [
-    "Platform Engineer with deep expertise in high-security, large-scale Kubernetes infrastructure. Transitioned from MLOps — now building and hardening platforms that meet the demands of modern enterprises.",
-    "Kubestronaut — CNCF's highest Kubernetes distinction. Also CKA, CKAD, CKS, KCNA, KCSA certified.",
-    "Background in ML pipeline automation, solar energy data analytics, and oilfield engineering. Fluent in Spanish, English, and German.",
-    "Also running a 4-node k3s homelab with GitOps (ArgoCD), Longhorn, and Cloudflare Tunnel — because production should feel like home."
+    "Platform Engineer building and hardening production-grade Kubernetes platforms at scale. Deeply embedded in the CNCF ecosystem — ArgoCD, Prometheus, Longhorn, cert-manager, and more.",
+    "Kubestronaut — CNCF's highest Kubernetes distinction, earned by passing all five certifications (CKA, CKAD, CKS, KCNA, KCSA). One of ~3,600 worldwide.",
+    "Background spans ML pipeline automation, solar energy data analytics, and oilfield engineering. Fluent in Spanish, English, and German.",
+    "Also running a 4-node k3s homelab with ArgoCD, Longhorn, Vault, and Keycloak — GitOps-driven, OIDC-secured, Cloudflare Tunnel-exposed. Production should feel like home."
   ],
   "skills": [
-    { "category": "Orchestration", "items": ["Kubernetes", "k3s", "Docker", "Helm", "ArgoCD", "Argo Workflows"] },
+    { "category": "Orchestration", "items": ["Kubernetes", "k3s", "Docker", "Helm", "ArgoCD", "Argo Workflows", "Kustomize"] },
     { "category": "CI/CD", "items": ["GitLab CI", "GitHub Actions", "ArgoCD", "Argo Workflows", "Jenkins"] },
     { "category": "Machine Learning", "items": ["MLOps", "ML Pipelines", "Anomaly Detection", "Autoencoders", "Scikit-learn"] },
-    { "category": "Infrastructure as Code", "items": ["Terraform", "Ansible", "Helmfile", "Kustomize"] },
-    { "category": "Observability", "items": ["Prometheus", "Grafana", "Loki", "OpenTelemetry"] },
+    { "category": "Infrastructure as Code", "items": ["Terraform", "Ansible", "Helmfile", "Crossplane"] },
+    { "category": "Observability", "items": ["Prometheus", "Grafana", "Loki", "OpenTelemetry", "Fluentd"] },
     { "category": "Cloud & Edge", "items": ["AWS", "GCP", "Cloudflare"] },
-    { "category": "Security", "items": ["CKS", "cert-manager", "Vault", "OPA", "Kyverno"] },
+    { "category": "Security", "items": ["CKS", "cert-manager", "Vault", "OPA", "Kyverno", "Keycloak"] },
     { "category": "Storage", "items": ["Longhorn", "Ceph", "Rook"] },
-    { "category": "Certifications", "items": ["Kubeastronaut", "CKA", "CKAD", "CKS", "KCNA", "KCSA"] }
+    { "category": "Service Mesh", "items": ["Linkerd", "Kuma", "mTLS"] },
+    { "category": "CNCF Landscape", "items": ["Kubestronaut", "CKA", "CKAD", "CKS", "KCNA", "KCSA"] }
   ],
   "experience": [
     {
@@ -93,9 +94,9 @@
   "projects": [
     {
       "name": "stack",
-      "description": "Home Kubernetes cluster managed entirely through GitOps",
+      "description": "Home k3s cluster — GitOps, OIDC auth, Vault secrets, Longhorn storage",
       "url": "https://github.com/afos2000/stack",
-      "tech": ["k3s", "ArgoCD", "Longhorn", "Terraform"]
+      "tech": ["k3s", "ArgoCD", "Longhorn", "Vault", "Keycloak"]
     },
     {
       "name": "cv",
