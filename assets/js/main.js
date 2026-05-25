@@ -1,18 +1,16 @@
 (function () {
   'use strict';
 
-  const CONFIG_URL = 'config.json';
-  let config = null;
+  var CONFIG_URL = 'config.json';
+  var config = null;
 
   // ── Particle Network ──
   function initParticles() {
-    const canvas = document.getElementById('particle-canvas');
+    var canvas = document.getElementById('particle-canvas');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let w, h, particles;
-
-    const COUNT = 50;
-    const MAX_DIST = 150;
+    var ctx = canvas.getContext('2d');
+    var w, h, particles;
+    var COUNT = 50, MAX_DIST = 150;
 
     function resize() {
       w = window.innerWidth;
@@ -23,12 +21,10 @@
 
     function createParticles() {
       particles = [];
-      for (let i = 0; i < COUNT; i++) {
+      for (var i = 0; i < COUNT; i++) {
         particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.5,
-          vy: (Math.random() - 0.5) * 0.5,
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
           r: Math.random() * 1.5 + 0.5
         });
       }
@@ -36,71 +32,43 @@
 
     resize();
     createParticles();
-    window.addEventListener('resize', function () {
-      resize();
-      createParticles();
-    });
+    window.addEventListener('resize', function () { resize(); createParticles(); });
 
     function draw() {
       ctx.clearRect(0, 0, w, h);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
-
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.5)';
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.4)';
         ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+        for (var j = i + 1; j < particles.length; j++) {
+          var q = particles[j];
+          var dx = p.x - q.x, dy = p.y - q.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < MAX_DIST) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = 'rgba(34, 211, 238, ' + (0.08 * (1 - dist / MAX_DIST)) + ')';
+            ctx.strokeStyle = 'rgba(6, 182, 212, ' + (0.06 * (1 - dist / MAX_DIST)) + ')';
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
       }
-
       requestAnimationFrame(draw);
     }
-
     draw();
-  }
-
-  // ── Typewriter effect ──
-  function typewriter(el, text, speed, callback) {
-    let i = 0;
-    el.textContent = '';
-    function type() {
-      if (i < text.length) {
-        el.textContent += text[i];
-        i++;
-        setTimeout(type, speed);
-      } else if (callback) {
-        callback();
-      }
-    }
-    type();
   }
 
   // ── Scroll Reveal ──
   function initScrollReveal() {
-    const els = document.querySelectorAll('.scroll-reveal');
+    var els = document.querySelectorAll('.scroll-reveal');
     if (!els.length) return;
-
-    const observer = new IntersectionObserver(function (entries) {
+    var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('revealed');
@@ -108,7 +76,6 @@
         }
       });
     }, { threshold: 0.1 });
-
     els.forEach(function (el) { observer.observe(el); });
   }
 
@@ -119,7 +86,6 @@
       var suffix = el.getAttribute('data-suffix') || '';
       var duration = 1500;
       var start = performance.now();
-
       function update(now) {
         var progress = Math.min((now - start) / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
@@ -127,7 +93,6 @@
         if (progress < 1) requestAnimationFrame(update);
         else el.textContent = target + suffix;
       }
-
       requestAnimationFrame(update);
     });
   }
@@ -135,11 +100,9 @@
   // ── Command Palette ──
   function initCmdPalette() {
     var overlay = document.getElementById('cmd-palette');
+    if (!overlay) return;
     var input = document.getElementById('cmd-input');
     var results = document.getElementById('cmd-results');
-
-    if (!overlay) return;
-
     var items = [];
     document.querySelectorAll('.nav-item').forEach(function (a) {
       items.push({
@@ -154,17 +117,14 @@
       var filtered = items.filter(function (i) {
         return i.label.toLowerCase().indexOf(q) !== -1 || i.cmd.toLowerCase().indexOf(q) !== -1;
       });
-
       if (!filtered.length) {
         results.innerHTML = '<div class="cmd-item" style="color:var(--text-secondary);font-size:13px;padding:16px;text-align:center;">No matches</div>';
         return;
       }
-
       results.innerHTML = filtered.map(function (i) {
         return '<a href="' + i.href + '" class="cmd-item" tabindex="-1">' +
-          '<span class="cmd-item-label"><span style="color:var(--green)">$</span> ' + i.cmd + '</span>' +
-          '<span class="cmd-item-key">' + i.label + '</span>' +
-          '</a>';
+          '<span class="cmd-item-label"><span style="color:var(--accent)">$</span> ' + i.cmd + '</span>' +
+          '<span class="cmd-item-key">' + i.label + '</span></a>';
       }).join('');
     }
 
@@ -172,57 +132,51 @@
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
         overlay.classList.toggle('active');
-        if (overlay.classList.contains('active')) {
-          input.value = '';
-          render('');
-          input.focus();
-        }
+        if (overlay.classList.contains('active')) { input.value = ''; render(''); input.focus(); }
       }
-      if (e.key === 'Escape' && overlay.classList.contains('active')) {
-        overlay.classList.remove('active');
-      }
+      if (e.key === 'Escape' && overlay.classList.contains('active')) overlay.classList.remove('active');
     });
 
     input.addEventListener('input', function () { render(input.value); });
-
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        var link = results.querySelector('.cmd-item');
-        if (link) { window.location.href = link.getAttribute('href'); }
-      }
+      if (e.key === 'Enter') { var link = results.querySelector('.cmd-item'); if (link) window.location.href = link.getAttribute('href'); }
     });
-
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) overlay.classList.remove('active');
-    });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.classList.remove('active'); });
   }
 
   // ── Load config and render ──
-  async function loadConfig() {
-    try {
-      const res = await fetch(CONFIG_URL);
-      config = await res.json();
-    } catch (e) {
-      console.warn('Failed to load config.json, using defaults');
-    }
-    render();
+  function loadConfig() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', CONFIG_URL, true);
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        try { config = JSON.parse(xhr.responseText); } catch (e) { config = null; }
+      }
+      render();
+    };
+    xhr.onerror = function () { render(); };
+    xhr.send();
   }
 
   function render() {
     if (!config) {
       config = {
-        site: { title: 'Andres Fortega', tagline: 'DevOps & Platform Engineer', email: '', url: '' },
-        terminal: { user: 'root', host: 'andreskube', promptPath: '~', footerCommand: '' },
-        social: { github: '#', linkedin: '#' },
-        about: ['DevOps & Platform Engineer.'],
+        site: { title: 'Andres Fortega', tagline: 'Platform Engineer & Kubestronaut', email: '', url: '' },
+        about: ['Platform Engineer.'],
         skills: [],
         experience: [],
         projects: []
       };
     }
 
+    // Hero tagline
+    var taglineEl = document.getElementById('hero-tagline');
+    if (taglineEl && config.site.tagline) {
+      taglineEl.textContent = config.site.tagline;
+    }
+
     // About
-    const aboutBody = document.getElementById('about-body');
+    var aboutBody = document.getElementById('about-body');
     if (aboutBody && config.about) {
       aboutBody.innerHTML = config.about.map(function (p) {
         return '<p class="about-text">' + p + '</p>';
@@ -230,7 +184,7 @@
     }
 
     // Skills
-    const skillsBody = document.getElementById('skills-body');
+    var skillsBody = document.getElementById('skills-body');
     if (skillsBody && config.skills && config.skills.length) {
       skillsBody.innerHTML = '<div class="skills-grid">' + config.skills.map(function (s) {
         return '<div class="skill-card scroll-reveal">' +
@@ -242,7 +196,7 @@
     }
 
     // Experience
-    const expBody = document.getElementById('experience-body');
+    var expBody = document.getElementById('experience-body');
     if (expBody && config.experience && config.experience.length) {
       expBody.innerHTML = config.experience.map(function (e) {
         return '<div class="exp-card scroll-reveal">' +
@@ -256,7 +210,7 @@
     }
 
     // Projects
-    const projBody = document.getElementById('projects-body');
+    var projBody = document.getElementById('projects-body');
     if (projBody && config.projects && config.projects.length) {
       projBody.innerHTML = '<div class="projects-grid">' + config.projects.map(function (p) {
         return '<a href="' + p.url + '" class="project-card scroll-reveal" target="_blank" rel="noopener noreferrer">' +
@@ -269,7 +223,7 @@
     }
 
     // Publications
-    const pubsBody = document.getElementById('publications-body');
+    var pubsBody = document.getElementById('publications-body');
     if (pubsBody && config.publications && config.publications.length) {
       var pubsHtml = '';
       for (var pi = 0; pi < config.publications.length; pi++) {
@@ -278,7 +232,7 @@
         pubsHtml += '<div class="pub-title">' + pub.title + '</div>';
         pubsHtml += '<div class="pub-journal">' + pub.journal + '</div>';
         if (pub.url) {
-          pubsHtml += '<a href="' + pub.url + '" class="pub-link" target="_blank" rel="noopener noreferrer"><span class="arrow">></span> paper</a>';
+          pubsHtml += '<a href="' + pub.url + '" class="pub-link" target="_blank" rel="noopener noreferrer">&rarr; paper</a>';
         }
         pubsHtml += '</div>';
       }
@@ -286,7 +240,7 @@
     }
 
     // Languages
-    const langBody = document.getElementById('languages-body');
+    var langBody = document.getElementById('languages-body');
     if (langBody && config.languages && config.languages.length) {
       langBody.innerHTML = '<div class="lang-list">' + config.languages.map(function (l) {
         return '<span class="lang-tag">' + l + '</span>';
@@ -294,58 +248,39 @@
     }
 
     // Contact
-    const contactBody = document.getElementById('contact-body');
+    var contactBody = document.getElementById('contact-body');
     if (contactBody) {
       var links = [];
-      if (config.social.github) links.push({ label: 'GitHub', url: config.social.github });
-      if (config.social.linkedin) links.push({ label: 'LinkedIn', url: config.social.linkedin });
-      if (config.site.email) links.push({ label: 'Email', url: 'mailto:' + config.site.email });
-      if (config.site.url) links.push({ label: 'Website', url: config.site.url });
-
+      if (config.social && config.social.github) links.push({ label: 'GitHub', url: config.social.github });
+      if (config.social && config.social.linkedin) links.push({ label: 'LinkedIn', url: config.social.linkedin });
+      if (config.site && config.site.email) links.push({ label: 'Email', url: 'mailto:' + config.site.email });
+      if (config.site && config.site.url) links.push({ label: 'Website', url: config.site.url });
       contactBody.innerHTML = '<div class="contact-links">' + links.map(function (l) {
-        return '<a href="' + l.url + '" class="contact-link" target="_blank" rel="noopener noreferrer">' +
-          '<span class="arrow">></span> ' + l.label + '</a>';
+        return '<a href="' + l.url + '" class="contact-link" target="_blank" rel="noopener noreferrer">' + l.label + '</a>';
       }).join('') + '</div>';
     }
 
-    // Footer command
-    const footerCmd = document.getElementById('footer-command');
-    if (footerCmd && config.terminal.footerCommand) {
-      footerCmd.textContent = config.terminal.footerCommand;
-    }
-
-    // Typewriter on hero
-    const typedEl = document.getElementById('typed-text');
-    if (typedEl && config.site.tagline) {
-      typewriter(typedEl, config.site.tagline, 40);
-    }
-
     // Page title
-    if (config.site.title) {
-      document.title = 'afos2000@andreskube:~# \u2014 ' + config.site.title;
+    if (config.site && config.site.title) {
+      document.title = 'Andres Ortega — ' + config.site.title;
     }
 
-    // Animate stat counters after render
     animateCounters();
-
-    // Init scroll reveal after DOM is populated
     initScrollReveal();
   }
 
-  // ── Smooth scroll for nav links ──
+  // ── Smooth scroll ──
   function initNav() {
     document.querySelectorAll('.nav-item[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         e.preventDefault();
         var target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   }
 
-  // ── Keybinding: press 1-7 for nav items ──
+  // ── Key bindings ──
   function initKeys() {
     document.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;

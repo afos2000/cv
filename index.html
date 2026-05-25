@@ -3,34 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>afos2000@andreskube:~#</title>
-  <meta name="description" content="Platform Engineer — Kubernetes, GitOps, CNCF, Cloud Native">
-  <meta property="og:title" content="Andres Fortega — Platform Engineer & Kubestronaut">
-  <meta property="og:description" content="Platform Engineer building production-grade Kubernetes infrastructure. Kubestronaut — CKA, CKAD, CKS, KCNA, KCSA.">
+  <title>Andres Ortega — Platform Engineer & Kubestronaut</title>
+  <meta name="description" content="Platform Engineer building production-grade Kubernetes infrastructure. Kubestronaut — CKA, CKAD, CKS, KCNA, KCSA.">
+  <meta property="og:title" content="Andres Ortega — Platform Engineer & Kubestronaut">
+  <meta property="og:description" content="Platform Engineer building production-grade Kubernetes infrastructure. CNCF ecosystem expert.">
   <meta property="og:url" content="https://cv.andreskube.uk">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14' font-family='monospace' fill='%234ade80'>&#36;</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14' font-family='monospace' fill='%2306b6d4'>~</text></svg>">
 </head>
 <body>
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <header role="banner">
-    <nav role="navigation" aria-label="Terminal navigation">
-      <div class="prompt" id="nav-prompt">
-        <span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span>
-        <span class="cursor blink">█</span>
-      </div>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about" class="nav-item" data-cmd="whoami">whoami</a></li>
-        <li><a href="#skills" class="nav-item" data-cmd="skills">skills</a></li>
-        <li><a href="#experience" class="nav-item" data-cmd="history">history</a></li>
-        <li><a href="#projects" class="nav-item" data-cmd="ls">ls</a></li>
-        <li><a href="homelab.html" class="nav-item" data-cmd="homelab">homelab</a></li>
-        <li><a href="https://afos2000.github.io" class="nav-item" data-cmd="blog">blog</a></li>
-        <li><a href="#contact" class="nav-item" data-cmd="contact">contact</a></li>
+    <nav role="navigation" aria-label="Navigation">
+      <a href="#" class="nav-brand">afos2000</a>
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-item" data-cmd="about">About</a></li>
+        <li><a href="#skills" class="nav-item" data-cmd="skills">Skills</a></li>
+        <li><a href="#experience" class="nav-item" data-cmd="experience">Experience</a></li>
+        <li><a href="#projects" class="nav-item" data-cmd="projects">Projects</a></li>
+        <li><a href="homelab.html" class="nav-item" data-cmd="homelab">Homelab</a></li>
+        <li><a href="https://afos2000.github.io" class="nav-item" data-cmd="blog">Blog</a></li>
+        <li><a href="#contact" class="nav-item" data-cmd="contact">Contact</a></li>
       </ul>
       <span class="nav-hint">Ctrl+K</span>
     </nav>
@@ -39,13 +36,9 @@
   <main>
     <!-- Hero -->
     <section id="hero">
-      <div class="hero-banner">
-        <pre class="ascii-banner" role="img" aria-label="AFOS2000 ASCII art">   _   ___ ___  ___ ___ __   __   __
-  /_\ | __/ _ \/ __|_  )  \ /  \ /  \
- / _ \| _| (_) \__ \/ / () | () | () |
-/_/ \_\_| \___/|___/___\__/ \__/ \__/</pre>
-        <p class="tagline"><span class="prompt-inline"><span class="user">guest</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">$</span></span> <span id="typed-text"></span><span class="cursor blink">█</span></p>
-      </div>
+      <h1 class="hero-name">Andres Ortega</h1>
+      <p class="hero-title">Platform Engineer · Kubestronaut · CKA · CKAD · CKS</p>
+      <p class="hero-tagline" id="hero-tagline"></p>
     </section>
 
     <!-- Dashboard Stats -->
@@ -56,7 +49,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-value"><span class="stat-counter" data-target="5"></span></div>
-        <div class="stat-label">CNCF Certs</div>
+        <div class="stat-label">CNCF Certifications</div>
       </div>
       <div class="stat-card">
         <div class="stat-value"><span class="stat-counter" data-target="3"></span></div>
@@ -71,8 +64,8 @@
     <!-- About -->
     <section id="about" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">whoami</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">About</span>
       </div>
       <div class="section-body" id="about-body"></div>
     </section>
@@ -80,8 +73,8 @@
     <!-- Skills -->
     <section id="skills" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">skills --verbose</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">Skills</span>
       </div>
       <div class="section-body" id="skills-body"></div>
     </section>
@@ -89,8 +82,8 @@
     <!-- Experience -->
     <section id="experience" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">cat ~/.experience</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">Experience</span>
       </div>
       <div class="section-body" id="experience-body"></div>
     </section>
@@ -98,8 +91,8 @@
     <!-- Projects -->
     <section id="projects" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">ls -la /projects/</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">Projects</span>
       </div>
       <div class="section-body" id="projects-body"></div>
     </section>
@@ -107,8 +100,8 @@
     <!-- Kubeastronaut -->
     <section id="kubeastronaut" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">cat /etc/kubeastronaut</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">Kubestronaut</span>
       </div>
       <div class="section-body">
         <div class="kube-card">
@@ -117,10 +110,9 @@
           </div>
           <div class="kube-info">
             <div class="kube-title-line">
-              <span class="kube-icon">🚀</span>
               <span class="kube-title">Kubestronaut</span>
             </div>
-            <p class="kube-desc">CNCF's highest Kubernetes distinction — earned by passing all five certifications: CKA, CKAD, CKS, KCNA, KCSA. One of ~3,600 worldwide.</p>
+            <p class="kube-desc">CNCF's highest Kubernetes distinction — earned by passing all five certifications. One of ~3,600 worldwide.</p>
             <div class="kube-certs">
               <span class="kube-cert">CKA</span>
               <span class="kube-cert">CKAD</span>
@@ -129,12 +121,8 @@
               <span class="kube-cert">KCSA</span>
             </div>
             <div class="kube-cta">
-              <a href="https://www.credly.com/badges/" class="contact-link" target="_blank" rel="noopener noreferrer">
-                <span class="arrow">></span> Verify on Credly
-              </a>
-              <a href="https://www.cncf.io/training/kubestronaut/" class="contact-link" target="_blank" rel="noopener noreferrer">
-                <span class="arrow">></span> About the program
-              </a>
+              <a href="https://www.credly.com/badges/" class="contact-link" target="_blank" rel="noopener noreferrer">Verify on Credly</a>
+              <a href="https://www.cncf.io/training/kubestronaut/" class="contact-link" target="_blank" rel="noopener noreferrer">About the program</a>
             </div>
           </div>
         </div>
@@ -144,8 +132,8 @@
     <!-- Publications -->
     <section id="publications" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">cat publications.bib</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">Publications</span>
       </div>
       <div class="section-body" id="publications-body"></div>
     </section>
@@ -153,8 +141,8 @@
     <!-- Languages -->
     <section id="languages" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">cat /etc/locale.gen</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">Languages</span>
       </div>
       <div class="section-body" id="languages-body"></div>
     </section>
@@ -162,20 +150,15 @@
     <!-- Contact -->
     <section id="contact" class="section scroll-reveal">
       <div class="section-header">
-        <span class="prompt-inline"><span class="user">root</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~</span><span class="hash">#</span></span>
-        <span class="cmd">curl -X POST /contact</span>
+        <span class="section-header-icon"></span>
+        <span class="section-title">Contact</span>
       </div>
       <div class="section-body" id="contact-body"></div>
     </section>
   </main>
 
   <footer role="contentinfo">
-    <div class="footer-prompt">
-      <span class="user">afos2000</span><span class="at">@</span><span class="host">andreskube</span><span class="colon">:</span><span class="path">~/cv</span><span class="hash">$</span>
-      <span id="footer-command">chmod +x career.sh &amp;&amp; ./career.sh</span>
-      <span class="cursor blink">█</span>
-    </div>
-    <p class="footer-meta">&copy; 2026 — Built with CNCF tools &amp; terminal vibes</p>
+    <p class="footer-text">&copy; 2026 Andres Ortega — Built with the CNCF ecosystem</p>
   </footer>
 
   <!-- Command Palette -->
