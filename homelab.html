@@ -15,6 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14' font-family='monospace' fill='%234ade80'>&#36;</text></svg>">
 </head>
 <body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <header role="banner">
     <nav role="navigation" aria-label="Terminal navigation">
       <div class="prompt">
@@ -233,19 +234,19 @@
                                     │ Apps pattern│
                                     └──────┬─────┘
                                            │
-                     ┌─────────────────────┼──────────────────┐
-                     │                     │                  │
-                     ▼                     ▼                  ▼
-               ┌──────────┐         ┌──────────┐       ┌──────────┐
-               │  argocd  │         │ longhorn │       │  cert-   │
-               │          │         │  system  │       │ manager  │
-               └──────────┘         └──────────┘       └──────────┘
-                     │                     │                  │
-                     ▼                     ▼                  ▼
-               ┌──────────┐         ┌──────────┐       ┌──────────┐
-               │ keycloak │         │  vault   │       │  k8s-    │
-               │          │         │          │       │ objects  │
-               └──────────┘         └──────────┘       └──────────┘
+                      ┌─────────────────────┼──────────────────┐
+                      │                     │                  │
+                      ▼                     ▼                  ▼
+                ┌──────────┐         ┌──────────┐       ┌──────────┐
+                │  argocd  │         │ longhorn │       │  cert-   │
+                │          │         │  system  │       │ manager  │
+                └──────────┘         └──────────┘       └──────────┘
+                      │                     │                  │
+                      ▼                     ▼                  ▼
+                ┌──────────┐         ┌──────────┐
+                │ keycloak │         │  vault   │
+                │          │         │          │
+                └──────────┘         └──────────┘
         </pre>
         <div class="workflow-steps">
           <div class="step">
@@ -278,9 +279,80 @@
     <p class="footer-meta">&copy; 2026 — Built with terminal vibes &amp; caffeine</p>
   </footer>
 
+  <!-- Command Palette -->
+  <div id="cmd-palette" role="dialog" aria-label="Command palette">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <span class="arrow">$</span>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command..." autocomplete="off">
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
+
+      // Particles
+      function initParticles() {
+        var canvas = document.getElementById('particle-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var w, h, particles;
+        var COUNT = 50, MAX_DIST = 150;
+
+        function resize() {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w;
+          canvas.height = h;
+        }
+
+        function createParticles() {
+          particles = [];
+          for (var i = 0; i < COUNT; i++) {
+            particles.push({
+              x: Math.random() * w, y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+              r: Math.random() * 1.5 + 0.5
+            });
+          }
+        }
+
+        resize();
+        createParticles();
+        window.addEventListener('resize', function () { resize(); createParticles(); });
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(34, 211, 238, 0.5)';
+            ctx.fill();
+            for (var j = i + 1; j < particles.length; j++) {
+              var q = particles[j];
+              var dx = p.x - q.x, dy = p.y - q.y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < MAX_DIST) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = 'rgba(34, 211, 238, ' + (0.08 * (1 - dist / MAX_DIST)) + ')';
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
 
       // Typewriter
       function typewriter(el, text, speed) {
@@ -316,7 +388,52 @@
         }
       });
 
+      // Command palette
+      (function initCmdPalette() {
+        var overlay = document.getElementById('cmd-palette');
+        if (!overlay) return;
+        var input = document.getElementById('cmd-input');
+        var results = document.getElementById('cmd-results');
+        var items = [];
+        document.querySelectorAll('.nav-item').forEach(function (a) {
+          items.push({
+            label: a.textContent.trim(),
+            href: a.getAttribute('href'),
+            cmd: a.getAttribute('data-cmd') || a.textContent.trim()
+          });
+        });
+        function render(query) {
+          var q = (query || '').toLowerCase();
+          var filtered = items.filter(function (i) {
+            return i.label.toLowerCase().indexOf(q) !== -1 || i.cmd.toLowerCase().indexOf(q) !== -1;
+          });
+          if (!filtered.length) {
+            results.innerHTML = '<div class="cmd-item" style="color:var(--text-secondary);font-size:13px;padding:16px;text-align:center;">No matches</div>';
+            return;
+          }
+          results.innerHTML = filtered.map(function (i) {
+            return '<a href="' + i.href + '" class="cmd-item" tabindex="-1">' +
+              '<span class="cmd-item-label"><span style="color:var(--green)">$</span> ' + i.cmd + '</span>' +
+              '<span class="cmd-item-key">' + i.label + '</span></a>';
+          }).join('');
+        }
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            overlay.classList.toggle('active');
+            if (overlay.classList.contains('active')) { input.value = ''; render(''); input.focus(); }
+          }
+          if (e.key === 'Escape' && overlay.classList.contains('active')) overlay.classList.remove('active');
+        });
+        input.addEventListener('input', function () { render(input.value); });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { var link = results.querySelector('.cmd-item'); if (link) window.location.href = link.getAttribute('href'); }
+        });
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.classList.remove('active'); });
+      })();
+
       document.addEventListener('DOMContentLoaded', function () {
+        initParticles();
         var typed = document.getElementById('typed-text');
         if (typed) typewriter(typed, '4-node k3s homelab — GitOps, storage, and OIDC auth', 35);
       });
