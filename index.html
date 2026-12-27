@@ -3,33 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Andres Ortega — Platform Engineer & Kubestronaut</title>
-  <meta name="description" content="Platform Engineer building production-grade Kubernetes infrastructure. Kubestronaut — CKA, CKAD, CKS, KCNA, KCSA.">
-  <meta property="og:title" content="Andres Ortega — Platform Engineer & Kubestronaut">
-  <meta property="og:description" content="Platform Engineer building production-grade Kubernetes infrastructure. CNCF ecosystem expert.">
+  <title>Andres Ortega — Senior Platform Engineer & Kubestronaut</title>
+  <meta name="description" content="Senior Platform Engineer: Kubernetes, GitOps, Security & FinOps. Kubestronaut — CKA, CKAD, CKS, KCNA, KCSA.">
+  <meta property="og:title" content="Andres Ortega — Senior Platform Engineer & Kubestronaut">
+  <meta property="og:description" content="Senior Platform Engineer: Kubernetes, GitOps, Security & FinOps. CNCF ecosystem expert.">
   <meta property="og:url" content="https://cv.andreskube.uk">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14' font-family='monospace' fill='%2306b6d4'>~</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23121922'/><text x='16' y='21' text-anchor='middle' font-size='13' font-weight='600' font-family='sans-serif' fill='%236ec6b8'>AO</text></svg>">
 </head>
 <body>
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
   <header role="banner">
     <nav role="navigation" aria-label="Navigation">
-      <a href="#" class="nav-brand">afos2000</a>
+      <a href="#" class="nav-brand">Andres Ortega</a>
       <ul class="nav-links">
-        <li><a href="#about" class="nav-item" data-cmd="about">About</a></li>
-        <li><a href="#skills" class="nav-item" data-cmd="skills">Skills</a></li>
-        <li><a href="#experience" class="nav-item" data-cmd="experience">Experience</a></li>
-        <li><a href="#projects" class="nav-item" data-cmd="projects">Projects</a></li>
-        <li><a href="homelab.html" class="nav-item" data-cmd="homelab">Homelab</a></li>
-        <li><a href="https://afos2000.github.io" class="nav-item" data-cmd="blog">Blog</a></li>
-        <li><a href="#contact" class="nav-item" data-cmd="contact">Contact</a></li>
+        <li><a href="#about" class="nav-item">About</a></li>
+        <li><a href="#skills" class="nav-item">Skills</a></li>
+        <li><a href="#experience" class="nav-item">Experience</a></li>
+        <li><a href="#projects" class="nav-item">Projects</a></li>
+        <li><a href="homelab.html" class="nav-item">Homelab</a></li>
+        <li><a href="https://afos2000.github.io" class="nav-item">Blog</a></li>
+        <li><a href="#contact" class="nav-item">Contact</a></li>
       </ul>
-      <span class="nav-hint">Ctrl+K</span>
+      <button type="button" id="print-btn" class="nav-print">Print / PDF</button>
     </nav>
   </header>
 
@@ -37,27 +35,28 @@
     <!-- Hero -->
     <section id="hero">
       <h1 class="hero-name">Andres Ortega</h1>
-      <p class="hero-title">Platform Engineer · Kubestronaut · CKA · CKAD · CKS</p>
+      <p class="hero-title">Senior Platform Engineer · Kubernetes, GitOps, Security &amp; FinOps</p>
       <p class="hero-tagline" id="hero-tagline"></p>
+      <p class="hero-location">4020 Linz, Austria · Kubestronaut (CKA, CKAD, CKS, KCNA, KCSA)</p>
     </section>
 
-    <!-- Dashboard Stats -->
+    <!-- Proof metrics -->
     <div class="stats-grid scroll-reveal" id="stats-grid">
       <div class="stat-card">
-        <div class="stat-value"><span class="stat-counter" data-target="15" data-suffix="+"></span></div>
-        <div class="stat-label">Years Engineering</div>
+        <div class="stat-value">6</div>
+        <div class="stat-label">AKS clusters upgraded</div>
       </div>
       <div class="stat-card">
-        <div class="stat-value"><span class="stat-counter" data-target="5"></span></div>
-        <div class="stat-label">CNCF Certifications</div>
+        <div class="stat-value">95%</div>
+        <div class="stat-label">Backup storage saved</div>
       </div>
       <div class="stat-card">
-        <div class="stat-value"><span class="stat-counter" data-target="3"></span></div>
-        <div class="stat-label">Languages</div>
+        <div class="stat-value">~2s</div>
+        <div class="stat-label">Valkey HA failover</div>
       </div>
       <div class="stat-card">
-        <div class="stat-value"><span class="stat-counter" data-target="30" data-suffix="+"></span></div>
-        <div class="stat-label">CNCF Projects</div>
+        <div class="stat-value">5</div>
+        <div class="stat-label">CNCF certifications</div>
       </div>
     </div>
 
@@ -158,19 +157,8 @@
   </main>
 
   <footer role="contentinfo">
-    <p class="footer-text">&copy; 2026 Andres Ortega — Built with the CNCF ecosystem</p>
+    <p class="footer-text">&copy; 2026 Andres Ortega</p>
   </footer>
-
-  <!-- Command Palette -->
-  <div id="cmd-palette" role="dialog" aria-label="Command palette">
-    <div class="cmd-modal">
-      <div class="cmd-input-wrap">
-        <span class="arrow">$</span>
-        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command..." autocomplete="off">
-      </div>
-      <div class="cmd-results" id="cmd-results"></div>
-    </div>
-  </div>
 
   <script src="assets/js/main.js"></script>
 </body>

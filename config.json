@@ -1,85 +1,81 @@
 {
   "site": {
     "title": "Andres Ortega",
-    "tagline": "Platform Engineer | Kubestronaut | CKA | CKAD | CKS",
+    "tagline": "Production Kubernetes for SaaS analytics on Azure — security, FinOps and GitOps by default.",
     "email": "afortegast@gmail.com",
     "url": "https://cv.andreskube.uk"
-  },
-  "terminal": {
-    "user": "afos2000",
-    "host": "andreskube",
-    "promptPath": "~",
-    "footerCommand": "chmod +x career.sh"
   },
   "social": {
     "github": "https://github.com/afos2000",
     "linkedin": "https://www.linkedin.com/in/andres-ortega-97435535/"
   },
   "about": [
-    "Platform Engineer building and hardening production-grade Kubernetes platforms at scale. Deeply embedded in the CNCF ecosystem — ArgoCD, Prometheus, Longhorn, cert-manager, and more.",
-    "Kubestronaut — CNCF's highest Kubernetes distinction, earned by passing all five certifications (CKA, CKAD, CKS, KCNA, KCSA). One of ~3,600 worldwide.",
-    "Background spans ML pipeline automation, solar energy data analytics, and oilfield engineering. Fluent in Spanish, English, and German.",
-    "Also running a 4-node k3s homelab with ArgoCD, Longhorn, Vault, and Keycloak — GitOps-driven, OIDC-secured, Cloudflare Tunnel-exposed. Production should feel like home."
+    "Senior platform engineer who runs production Kubernetes for a SaaS analytics platform on Azure, with a strong focus on security and FinOps: policy-as-code, SSO and vulnerability management on one side, right-sizing and storage cost cuts on the other. Delivers upgrades, database operations and platform consolidation through GitOps. Background in data science and MLOps, so I build platforms that data teams can actually use.",
+    "Kubestronaut — all five CNCF Kubernetes certifications (CKA, CKAD, CKS, KCNA, KCSA).",
+    "Also running a 4-node k3s homelab with ArgoCD, Longhorn, Vault and Keycloak — GitOps-driven, OIDC-secured, Cloudflare Tunnel-exposed. Production should feel like home."
   ],
   "skills": [
-    { "category": "Orchestration", "items": ["Kubernetes", "k3s", "Docker", "Helm", "ArgoCD", "Argo Workflows", "Kustomize"] },
-    { "category": "CI/CD", "items": ["GitLab CI", "GitHub Actions", "ArgoCD", "Argo Workflows", "Jenkins"] },
-    { "category": "Machine Learning", "items": ["MLOps", "ML Pipelines", "Anomaly Detection", "Autoencoders", "Scikit-learn"] },
-    { "category": "Infrastructure as Code", "items": ["Terraform", "Ansible", "Helmfile", "Crossplane"] },
-    { "category": "Observability", "items": ["Prometheus", "Grafana", "Loki", "OpenTelemetry", "Fluentd"] },
-    { "category": "Cloud & Edge", "items": ["AWS", "GCP", "Cloudflare"] },
-    { "category": "Security", "items": ["CKS", "cert-manager", "Vault", "OPA", "Kyverno", "Keycloak"] },
-    { "category": "Storage", "items": ["Longhorn", "Ceph", "Rook"] },
-    { "category": "Service Mesh", "items": ["Linkerd", "Kuma", "mTLS"] },
-    { "category": "CNCF Landscape", "items": ["Kubestronaut", "CKA", "CKAD", "CKS", "KCNA", "KCSA"] }
+    { "category": "Platform", "items": ["Kubernetes (AKS, k3s)", "ArgoCD", "Argo Workflows", "Helm", "Kustomize", "Kyverno", "NGINX Ingress", "cert-manager"] },
+    { "category": "Data & state", "items": ["PostgreSQL (CloudNativePG)", "ClickHouse (Altinity)", "Valkey/Redis", "Delta Lake", "SQL"] },
+    { "category": "Security", "items": ["HashiCorp Vault", "External Secrets", "Keycloak/OIDC", "NeuVector", "Trivy"] },
+    { "category": "Observability", "items": ["Prometheus", "Grafana", "Loki", "OpenTelemetry"] },
+    { "category": "Cloud & FinOps", "items": ["Azure (AKS, Blob Storage)", "Right-sizing", "Node-pool and storage cost reviews"] },
+    { "category": "Code & ML", "items": ["Python", "Bash", "Git", "CI/CD", "Machine learning", "Neural networks", "Qlik Sense"] }
   ],
   "experience": [
     {
-      "role": "Platform Engineer",
+      "role": "Senior Platform Engineer",
       "company": "MIC Customs Solutions",
-      "period": "Sep 2024 \u2014 Present",
+      "period": "Sep 2024 — Present",
       "highlights": [
-        "Manage and optimize Kubernetes clusters in high-security, large-scale infrastructure environments",
-        "Design and maintain CI/CD pipelines ensuring stability, scalability, and compliance",
-        "Build robust internal platforms empowering teams to deploy efficiently and effectively"
+        "Upgraded 6 AKS clusters to Kubernetes 1.37 in three days using blue-green node pools.",
+        "Designed multi-tenant Superset 6.1 and moved ~36 customers (~68 tenant environments) off single-tenant 5.x.",
+        "Took Valkey from single instances to production high availability (Sentinel), with ~2-second failover.",
+        "Run ClickHouse fully through GitOps on the Altinity operator: 10 instances, off-cluster backups and no-downtime storage expansion.",
+        "Hardened the fleet with Kyverno policy-as-code (12 policies in deny mode), NeuVector container security with SSO, and fleet-wide CVE scanning and fixes.",
+        "Cut legacy backup storage from 139 TiB to 7 TiB (~$6,600/month, 95% saved) and right-sized workloads to end out-of-memory crashes.",
+        "Earned Kubestronaut status — all five CNCF Kubernetes certifications."
       ]
     },
     {
-      "role": "Data Scientist",
+      "role": "Data Scientist — MLOps",
       "company": "Fronius International",
-      "period": "Feb 2023 \u2014 Sep 2024",
+      "period": "Feb 2023 — Sep 2024",
       "highlights": [
-        "Developed ML models for solar energy data analysis and automation",
-        "Built and scaled data pipelines for energy monitoring systems"
+        "Introduced GitOps for ML projects, turning deployments across dev, staging and prod into declarative, reviewable releases.",
+        "Built MLOps pipelines on Argo Workflows and earned the Certified Kubernetes Administrator (CKA) certification."
       ]
     },
     {
-      "role": "Data Analyst \u2014 Solar Energy",
+      "role": "Data Analyst — Solar Energy",
       "company": "Fronius International",
-      "period": "Jul 2019 \u2014 Feb 2023",
+      "period": "Jul 2019 — Feb 2023",
       "highlights": [
-        "Analyzed solar energy production data across large-scale photovoltaic installations",
-        "Developed Python-based tools for automated reporting and visualization",
-        "Improved data quality and processing pipelines for energy monitoring"
+        "Built Qlik Sense reporting and analytical datasets that fed automated machine-learning models."
       ]
     },
     {
       "role": "Research Assistant",
       "company": "Fraunhofer IEE",
-      "period": "Mar 2018 \u2014 Jun 2019",
+      "period": "Mar 2018 — Jun 2019",
       "highlights": [
-        "Generated models for reduction of corrective maintenance using neural networks",
-        "Prepared data analysis for WindPool stakeholders",
-        "Developed Python scripts for data mining and database labeling"
+        "Built neural-network anomaly detection for offshore wind turbines (basis of my MSc thesis) and automated data labelling with Python."
+      ]
+    },
+    {
+      "role": "Trainer and Part-time Professor",
+      "company": "SENA & Universidad de la Amazonia",
+      "period": "Aug 2015 — Aug 2016",
+      "highlights": [
+        "Trained ~40 people in native-crop processing; ~3 went on to launch agricultural ventures."
       ]
     },
     {
       "role": "Fluids Service Representative III",
       "company": "Halliburton",
-      "period": "Jun 2011 \u2014 Feb 2015",
+      "period": "Jun 2011 — Feb 2015",
       "highlights": [
-        "Provided engineering support and managed field operations for oilfield fluid services",
-        "Managed inventories and supervised field personnel"
+        "Fluids service engineering on 40+ wells; led 4-person field crews and managed field inventory."
       ]
     }
   ],
@@ -90,7 +86,7 @@
       "url": "https://www.mdpi.com/1996-1073/13/5/1063"
     }
   ],
-  "languages": ["Spanish (native)", "English (fluent)", "German (professional)"],
+  "languages": ["Spanish (native)", "English (fluent)", "German (B2, certified)"],
   "projects": [
     {
       "name": "stack",
@@ -100,7 +96,7 @@
     },
     {
       "name": "cv",
-      "description": "This very site \u2014 a terminal-themed CV",
+      "description": "This very site — a clean, print-ready CV",
       "url": "https://github.com/afos2000/cv",
       "tech": ["HTML", "CSS", "JS", "Cloudflare"]
     },

@@ -4,66 +4,6 @@
   var CONFIG_URL = 'config.json';
   var config = null;
 
-  // ── Particle Network ──
-  function initParticles() {
-    var canvas = document.getElementById('particle-canvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var w, h, particles;
-    var COUNT = 50, MAX_DIST = 150;
-
-    function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = w;
-      canvas.height = h;
-    }
-
-    function createParticles() {
-      particles = [];
-      for (var i = 0; i < COUNT; i++) {
-        particles.push({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
-          r: Math.random() * 1.5 + 0.5
-        });
-      }
-    }
-
-    resize();
-    createParticles();
-    window.addEventListener('resize', function () { resize(); createParticles(); });
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(6, 182, 212, 0.4)';
-        ctx.fill();
-        for (var j = i + 1; j < particles.length; j++) {
-          var q = particles[j];
-          var dx = p.x - q.x, dy = p.y - q.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < MAX_DIST) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = 'rgba(6, 182, 212, ' + (0.06 * (1 - dist / MAX_DIST)) + ')';
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
-  }
-
   // ── Scroll Reveal ──
   function initScrollReveal() {
     var els = document.querySelectorAll('.scroll-reveal');
@@ -77,71 +17,6 @@
       });
     }, { threshold: 0.1 });
     els.forEach(function (el) { observer.observe(el); });
-  }
-
-  // ── Animated Counters ──
-  function animateCounters() {
-    document.querySelectorAll('.stat-counter').forEach(function (el) {
-      var target = parseInt(el.getAttribute('data-target'));
-      var suffix = el.getAttribute('data-suffix') || '';
-      var duration = 1500;
-      var start = performance.now();
-      function update(now) {
-        var progress = Math.min((now - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(eased * target) + suffix;
-        if (progress < 1) requestAnimationFrame(update);
-        else el.textContent = target + suffix;
-      }
-      requestAnimationFrame(update);
-    });
-  }
-
-  // ── Command Palette ──
-  function initCmdPalette() {
-    var overlay = document.getElementById('cmd-palette');
-    if (!overlay) return;
-    var input = document.getElementById('cmd-input');
-    var results = document.getElementById('cmd-results');
-    var items = [];
-    document.querySelectorAll('.nav-item').forEach(function (a) {
-      items.push({
-        label: a.textContent.trim(),
-        href: a.getAttribute('href'),
-        cmd: a.getAttribute('data-cmd') || a.textContent.trim()
-      });
-    });
-
-    function render(query) {
-      var q = (query || '').toLowerCase();
-      var filtered = items.filter(function (i) {
-        return i.label.toLowerCase().indexOf(q) !== -1 || i.cmd.toLowerCase().indexOf(q) !== -1;
-      });
-      if (!filtered.length) {
-        results.innerHTML = '<div class="cmd-item" style="color:var(--text-secondary);font-size:13px;padding:16px;text-align:center;">No matches</div>';
-        return;
-      }
-      results.innerHTML = filtered.map(function (i) {
-        return '<a href="' + i.href + '" class="cmd-item" tabindex="-1">' +
-          '<span class="cmd-item-label"><span style="color:var(--accent)">$</span> ' + i.cmd + '</span>' +
-          '<span class="cmd-item-key">' + i.label + '</span></a>';
-      }).join('');
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        overlay.classList.toggle('active');
-        if (overlay.classList.contains('active')) { input.value = ''; render(''); input.focus(); }
-      }
-      if (e.key === 'Escape' && overlay.classList.contains('active')) overlay.classList.remove('active');
-    });
-
-    input.addEventListener('input', function () { render(input.value); });
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { var link = results.querySelector('.cmd-item'); if (link) window.location.href = link.getAttribute('href'); }
-    });
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.classList.remove('active'); });
   }
 
   // ── Load config and render ──
@@ -159,15 +34,7 @@
   }
 
   function render() {
-    if (!config) {
-      config = {
-        site: { title: 'Andres Fortega', tagline: 'Platform Engineer & Kubestronaut', email: '', url: '' },
-        about: ['Platform Engineer.'],
-        skills: [],
-        experience: [],
-        projects: []
-      };
-    }
+    if (!config) return;
 
     // Hero tagline
     var taglineEl = document.getElementById('hero-tagline');
@@ -265,7 +132,6 @@
       document.title = 'Andres Ortega — ' + config.site.title;
     }
 
-    animateCounters();
     initScrollReveal();
   }
 
@@ -280,25 +146,16 @@
     });
   }
 
-  // ── Key bindings ──
-  function initKeys() {
-    document.addEventListener('keydown', function (e) {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      var num = parseInt(e.key);
-      if (num >= 1 && num <= 7) {
-        var links = document.querySelectorAll('.nav-item');
-        var idx = num - 1;
-        if (links[idx]) { links[idx].click(); links[idx].focus(); }
-      }
-    });
+  // ── Print / PDF ──
+  function initPrint() {
+    var btn = document.getElementById('print-btn');
+    if (btn) btn.addEventListener('click', function () { window.print(); });
   }
 
   // ── Init ──
   document.addEventListener('DOMContentLoaded', function () {
-    initParticles();
     initNav();
-    initKeys();
-    initCmdPalette();
+    initPrint();
     loadConfig();
   });
 })();

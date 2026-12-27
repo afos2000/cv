@@ -12,24 +12,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14' font-family='monospace' fill='%2306b6d4'>~</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23121922'/><text x='16' y='21' text-anchor='middle' font-size='13' font-weight='600' font-family='sans-serif' fill='%236ec6b8'>AO</text></svg>">
 </head>
 <body>
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
   <header role="banner">
     <nav role="navigation" aria-label="Navigation">
-      <a href="index.html" class="nav-brand">afos2000</a>
+      <a href="index.html" class="nav-brand">Andres Ortega</a>
       <ul class="nav-links">
-        <li><a href="index.html" class="nav-item" data-cmd="home">Home</a></li>
-        <li><a href="#architecture" class="nav-item" data-cmd="architecture">Architecture</a></li>
-        <li><a href="#nodes" class="nav-item" data-cmd="nodes">Nodes</a></li>
-        <li><a href="#components" class="nav-item" data-cmd="components">Components</a></li>
-        <li><a href="#network" class="nav-item" data-cmd="network">Network</a></li>
-        <li><a href="#gitops" class="nav-item" data-cmd="gitops">GitOps</a></li>
-        <li><a href="https://github.com/afos2000/stack" class="nav-item" data-cmd="source">Source</a></li>
+        <li><a href="index.html" class="nav-item">Home</a></li>
+        <li><a href="#architecture" class="nav-item">Architecture</a></li>
+        <li><a href="#nodes" class="nav-item">Nodes</a></li>
+        <li><a href="#components" class="nav-item">Components</a></li>
+        <li><a href="#network" class="nav-item">Network</a></li>
+        <li><a href="#gitops" class="nav-item">GitOps</a></li>
+        <li><a href="https://github.com/afos2000/stack" class="nav-item">Source</a></li>
       </ul>
-      <span class="nav-hint">Ctrl+K</span>
+      <button type="button" id="print-btn" class="nav-print">Print / PDF</button>
     </nav>
   </header>
 
@@ -265,82 +263,12 @@
   </main>
 
   <footer role="contentinfo">
-    <p class="footer-text">&copy; 2026 Andres Ortega — Built with the CNCF ecosystem</p>
+    <p class="footer-text">&copy; 2026 Andres Ortega</p>
   </footer>
-
-  <!-- Command Palette -->
-  <div id="cmd-palette" role="dialog" aria-label="Command palette">
-    <div class="cmd-modal">
-      <div class="cmd-input-wrap">
-        <span class="arrow">$</span>
-        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command..." autocomplete="off">
-      </div>
-      <div class="cmd-results" id="cmd-results"></div>
-    </div>
-  </div>
 
   <script>
     (function () {
       'use strict';
-
-      function initParticles() {
-        var canvas = document.getElementById('particle-canvas');
-        if (!canvas) return;
-        var ctx = canvas.getContext('2d');
-        var w, h, particles;
-        var COUNT = 50, MAX_DIST = 150;
-
-        function resize() {
-          w = window.innerWidth;
-          h = window.innerHeight;
-          canvas.width = w;
-          canvas.height = h;
-        }
-
-        function createParticles() {
-          particles = [];
-          for (var i = 0; i < COUNT; i++) {
-            particles.push({
-              x: Math.random() * w, y: Math.random() * h,
-              vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
-              r: Math.random() * 1.5 + 0.5
-            });
-          }
-        }
-
-        resize();
-        createParticles();
-        window.addEventListener('resize', function () { resize(); createParticles(); });
-
-        function draw() {
-          ctx.clearRect(0, 0, w, h);
-          for (var i = 0; i < particles.length; i++) {
-            var p = particles[i];
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > w) p.vx *= -1;
-            if (p.y < 0 || p.y > h) p.vy *= -1;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(6, 182, 212, 0.4)';
-            ctx.fill();
-            for (var j = i + 1; j < particles.length; j++) {
-              var q = particles[j];
-              var dx = p.x - q.x, dy = p.y - q.y;
-              var dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < MAX_DIST) {
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(q.x, q.y);
-                ctx.strokeStyle = 'rgba(6, 182, 212, ' + (0.06 * (1 - dist / MAX_DIST)) + ')';
-                ctx.lineWidth = 0.5;
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(draw);
-        }
-        draw();
-      }
 
       function initScrollReveal() {
         var els = document.querySelectorAll('.scroll-reveal');
@@ -366,66 +294,14 @@
         });
       }
 
-      function initKeys() {
-        document.addEventListener('keydown', function (e) {
-          if (e.altKey || e.ctrlKey || e.metaKey) return;
-          var num = parseInt(e.key);
-          if (num >= 1 && num <= 7) {
-            var links = document.querySelectorAll('.nav-item');
-            var idx = num - 1;
-            if (links[idx]) { links[idx].click(); links[idx].focus(); }
-          }
-        });
-      }
-
-      function initCmdPalette() {
-        var overlay = document.getElementById('cmd-palette');
-        if (!overlay) return;
-        var input = document.getElementById('cmd-input');
-        var results = document.getElementById('cmd-results');
-        var items = [];
-        document.querySelectorAll('.nav-item').forEach(function (a) {
-          items.push({
-            label: a.textContent.trim(),
-            href: a.getAttribute('href'),
-            cmd: a.getAttribute('data-cmd') || a.textContent.trim()
-          });
-        });
-        function render(query) {
-          var q = (query || '').toLowerCase();
-          var filtered = items.filter(function (i) {
-            return i.label.toLowerCase().indexOf(q) !== -1 || i.cmd.toLowerCase().indexOf(q) !== -1;
-          });
-          if (!filtered.length) {
-            results.innerHTML = '<div class="cmd-item" style="color:var(--text-secondary);font-size:13px;padding:16px;text-align:center;">No matches</div>';
-            return;
-          }
-          results.innerHTML = filtered.map(function (i) {
-            return '<a href="' + i.href + '" class="cmd-item" tabindex="-1">' +
-              '<span class="cmd-item-label"><span style="color:var(--accent)">$</span> ' + i.cmd + '</span>' +
-              '<span class="cmd-item-key">' + i.label + '</span></a>';
-          }).join('');
-        }
-        document.addEventListener('keydown', function (e) {
-          if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-            e.preventDefault();
-            overlay.classList.toggle('active');
-            if (overlay.classList.contains('active')) { input.value = ''; render(''); input.focus(); }
-          }
-          if (e.key === 'Escape' && overlay.classList.contains('active')) overlay.classList.remove('active');
-        });
-        input.addEventListener('input', function () { render(input.value); });
-        input.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') { var link = results.querySelector('.cmd-item'); if (link) window.location.href = link.getAttribute('href'); }
-        });
-        overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.classList.remove('active'); });
+      function initPrint() {
+        var btn = document.getElementById('print-btn');
+        if (btn) btn.addEventListener('click', function () { window.print(); });
       }
 
       document.addEventListener('DOMContentLoaded', function () {
-        initParticles();
         initSmoothScroll();
-        initKeys();
-        initCmdPalette();
+        initPrint();
         initScrollReveal();
       });
     })();
